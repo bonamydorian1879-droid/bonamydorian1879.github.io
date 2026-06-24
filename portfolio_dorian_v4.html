@@ -1,0 +1,1150 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dorian Bonamy — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --bg: #080c14; --bg2: #0d1320; --bg3: #111827;
+    --border: rgba(99,179,237,0.12); --border-glow: rgba(99,179,237,0.35);
+    --accent: #63b3ed; --accent2: #4fd1c5;
+    --text: #e2e8f0; --muted: #718096;
+    --font: 'Space Grotesk', sans-serif; --mono: 'JetBrains Mono', monospace;
+  }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--text); font-family: var(--font); font-size: 16px; line-height: 1.7; min-height: 100vh; }
+
+  /* NAV */
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 200; display: flex; align-items: center; justify-content: space-between; padding: 1rem 3rem; background: rgba(8,12,20,0.9); backdrop-filter: blur(12px); border-bottom: 0.5px solid var(--border); }
+  .nav-logo { font-family: var(--mono); font-size: 13px; color: var(--accent); letter-spacing: 0.15em; }
+  .nav-links { display: flex; gap: 2rem; }
+  .nav-links a { font-size: 13px; color: var(--muted); text-decoration: none; letter-spacing: 0.05em; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* HERO */
+  #hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; padding: 8rem 3rem 4rem; position: relative; overflow: hidden; }
+  .hero-grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(99,179,237,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(99,179,237,0.04) 1px, transparent 1px); background-size: 60px 60px; mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 100%); }
+  .hero-tag { font-family: var(--mono); font-size: 11px; color: var(--accent); letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.75rem; }
+  .hero-tag::before { content: ''; display: inline-block; width: 32px; height: 1px; background: var(--accent); }
+  h1 { font-size: clamp(2.5rem, 5vw, 4.5rem); font-weight: 600; line-height: 1.1; letter-spacing: -0.02em; margin-bottom: 1rem; }
+  h1 span { color: var(--accent); }
+  .hero-sub { font-size: 1.1rem; color: var(--muted); max-width: 520px; margin-bottom: 2.5rem; line-height: 1.6; }
+  .hero-ctas { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.7rem 1.5rem; font-family: var(--font); font-size: 13px; font-weight: 500; letter-spacing: 0.05em; border-radius: 6px; cursor: pointer; transition: all 0.2s; text-decoration: none; }
+  .btn-primary { background: var(--accent); color: #080c14; border: none; }
+  .btn-primary:hover { background: #90cdf4; transform: translateY(-1px); }
+  .btn-outline { background: transparent; color: var(--text); border: 0.5px solid var(--border-glow); }
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-1px); }
+  .btn-instagram { background: transparent; color: var(--text); border: 0.5px solid var(--border-glow); }
+  .btn-instagram:hover { border-color: #e1306c; color: #e1306c; transform: translateY(-1px); }
+
+  .hero-stats { margin-top: 4rem; display: flex; gap: 3rem; border-top: 0.5px solid var(--border); padding-top: 2rem; }
+  .stat-num { font-family: var(--mono); font-size: 1.8rem; font-weight: 500; color: var(--accent); display: block; }
+  .stat-label { font-size: 12px; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; }
+
+  /* SECTIONS */
+  section { padding: 5rem 3rem; }
+  .section-tag { font-family: var(--mono); font-size: 11px; color: var(--accent2); letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 0.75rem; }
+  h2 { font-size: 2rem; font-weight: 600; letter-spacing: -0.02em; margin-bottom: 3rem; color: var(--text); }
+
+  /* ABOUT */
+  #about { background: var(--bg2); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+  .about-text p { color: var(--muted); margin-bottom: 1rem; font-size: 0.95rem; line-height: 1.8; }
+  .about-text p strong { color: var(--text); font-weight: 500; }
+  .about-facts { display: flex; flex-direction: column; gap: 1rem; }
+  .fact-row { display: flex; align-items: center; gap: 1rem; padding: 0.9rem 1.2rem; background: var(--bg3); border: 0.5px solid var(--border); border-radius: 8px; font-size: 14px; }
+  .fact-icon { font-size: 18px; }
+  .fact-label { color: var(--muted); font-size: 12px; }
+  .fact-value { color: var(--text); font-weight: 500; }
+
+  /* FORMATION */
+  #formation { background: var(--bg); }
+  .timeline { position: relative; padding-left: 2rem; }
+  .timeline::before { content: ''; position: absolute; left: 0; top: 0.5rem; bottom: 0.5rem; width: 1px; background: linear-gradient(to bottom, var(--accent), transparent); }
+  .timeline-item { position: relative; margin-bottom: 2.5rem; padding: 1.5rem; background: var(--bg2); border: 0.5px solid var(--border); border-radius: 8px; }
+  .timeline-item::before { content: ''; position: absolute; left: -2.4rem; top: 1.5rem; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); border: 2px solid var(--bg); }
+  .timeline-date { font-family: var(--mono); font-size: 11px; color: var(--accent); letter-spacing: 0.1em; margin-bottom: 0.4rem; }
+  .timeline-title { font-weight: 600; font-size: 1rem; margin-bottom: 0.25rem; }
+  .timeline-place { color: var(--muted); font-size: 13px; }
+
+  /* ===== CONCEVOIR & VÉRIFIER ===== */
+  #competences-but { background: var(--bg2); }
+  .but-competences-intro { font-size: 0.95rem; color: var(--muted); max-width: 720px; margin-bottom: 3rem; line-height: 1.8; }
+  .but-comp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+  .but-comp-card {
+    background: var(--bg3); border: 0.5px solid var(--border);
+    border-radius: 10px; overflow: hidden;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .but-comp-card:hover { border-color: var(--border-glow); transform: translateY(-2px); }
+  .but-comp-header {
+    padding: 1.5rem 1.75rem 1.25rem;
+    border-bottom: 0.5px solid var(--border);
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .but-comp-icon {
+    width: 40px; height: 40px; border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; flex-shrink: 0;
+  }
+  .but-comp-icon-concevoir { background: rgba(99,179,237,0.1); border: 0.5px solid rgba(99,179,237,0.25); }
+  .but-comp-icon-verifier { background: rgba(79,209,197,0.1); border: 0.5px solid rgba(79,209,197,0.25); }
+  .but-comp-badge {
+    font-family: var(--mono); font-size: 9px; letter-spacing: 0.15em;
+    text-transform: uppercase; padding: 0.2rem 0.6rem; border-radius: 3px;
+    margin-bottom: 0.3rem; display: inline-block;
+  }
+  .badge-concevoir { background: rgba(99,179,237,0.1); color: var(--accent); border: 0.5px solid rgba(99,179,237,0.25); }
+  .badge-verifier { background: rgba(79,209,197,0.1); color: var(--accent2); border: 0.5px solid rgba(79,209,197,0.3); }
+  .but-comp-header h3 { font-size: 1.1rem; font-weight: 600; margin: 0; }
+  .but-comp-body { padding: 1.75rem; }
+  .but-comp-body > p { font-size: 13px; color: var(--muted); line-height: 1.8; margin-bottom: 1.5rem; }
+  .but-comp-block { margin-bottom: 1.5rem; }
+  .but-comp-block:last-child { margin-bottom: 0; }
+  .but-comp-block-label {
+    font-family: var(--mono); font-size: 9px; letter-spacing: 0.15em;
+    text-transform: uppercase; color: var(--accent2); margin-bottom: 0.6rem;
+  }
+  .but-comp-list { list-style: none; display: flex; flex-direction: column; gap: 0.45rem; }
+  .but-comp-list li { font-size: 13px; color: var(--muted); display: flex; align-items: flex-start; gap: 0.6rem; line-height: 1.6; }
+  .but-comp-list li::before { content: '▸'; color: var(--accent); font-size: 10px; margin-top: 4px; flex-shrink: 0; }
+  .but-comp-tools { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.75rem; }
+  .but-comp-tool-tag {
+    font-family: var(--mono); font-size: 10px; padding: 0.2rem 0.6rem;
+    background: rgba(99,179,237,0.06); border: 0.5px solid rgba(99,179,237,0.18);
+    border-radius: 4px; color: var(--accent); cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+  }
+  .but-comp-tool-tag:hover { background: rgba(99,179,237,0.16); border-color: var(--accent); }
+  .but-comp-tool-tag-green {
+    background: rgba(79,209,197,0.06); border-color: rgba(79,209,197,0.2); color: var(--accent2);
+  }
+  .but-comp-tool-tag-green:hover { background: rgba(79,209,197,0.16); border-color: var(--accent2); }
+
+  /* ===== COMPÉTENCES — style cards projet ===== */
+  #competences { background: var(--bg2); }
+  .skills-cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+  .skill-proj-card {
+    padding: 1.75rem;
+    background: var(--bg3);
+    border: 0.5px solid var(--border);
+    border-radius: 8px;
+    transition: border-color 0.2s, transform 0.2s;
+    cursor: pointer;
+  }
+  .skill-proj-card:hover { border-color: var(--border-glow); transform: translateY(-2px); }
+  .skill-card-arrow { margin-top: 1.25rem; font-family: var(--mono); font-size: 11px; color: var(--accent); opacity: 0.6; transition: opacity 0.2s; }
+  .skill-proj-card:hover .skill-card-arrow { opacity: 1; }
+  .skill-proj-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1rem; }
+  .skill-proj-num { font-family: var(--mono); font-size: 11px; color: var(--accent); opacity: 0.5; }
+  .skill-domain-badge { font-size: 10px; padding: 0.2rem 0.6rem; border-radius: 4px; font-family: var(--mono); background: rgba(79,209,197,0.1); color: var(--accent2); border: 0.5px solid rgba(79,209,197,0.3); }
+  .skill-proj-card h3 { font-size: 1rem; font-weight: 600; margin-bottom: 0.5rem; }
+  .skill-proj-card p { font-size: 13px; color: var(--muted); margin-bottom: 1.25rem; line-height: 1.7; }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .tag {
+    font-family: var(--mono); font-size: 11px; padding: 0.2rem 0.6rem;
+    background: rgba(99,179,237,0.08); border: 0.5px solid rgba(99,179,237,0.2);
+    border-radius: 4px; color: var(--accent); cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+  }
+  .tag:hover { background: rgba(99,179,237,0.18); border-color: var(--accent); }
+
+  /* PROJETS */
+  #projets { background: var(--bg); }
+  .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+  .project-card {
+    padding: 1.75rem; background: var(--bg2); border: 0.5px solid var(--border); border-radius: 8px;
+    transition: border-color 0.2s, transform 0.2s; cursor: pointer;
+  }
+  .project-card:hover { border-color: var(--border-glow); transform: translateY(-2px); }
+  .project-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1rem; }
+  .project-num { font-family: var(--mono); font-size: 11px; color: var(--accent); opacity: 0.5; }
+  .project-status { font-size: 10px; padding: 0.2rem 0.6rem; border-radius: 4px; font-family: var(--mono); }
+  .status-ongoing { background: rgba(79,209,197,0.1); color: var(--accent2); border: 0.5px solid rgba(79,209,197,0.3); }
+  .status-done { background: rgba(99,179,237,0.08); color: var(--muted); border: 0.5px solid var(--border); }
+  .project-card h3 { font-size: 1rem; font-weight: 600; margin-bottom: 0.5rem; }
+  .project-card > p { font-size: 13px; color: var(--muted); margin-bottom: 1.25rem; line-height: 1.7; }
+  .project-techs { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .project-arrow { margin-top: 1.25rem; font-family: var(--mono); font-size: 11px; color: var(--accent); opacity: 0.6; transition: opacity 0.2s; }
+  .project-card:hover .project-arrow { opacity: 1; }
+
+  /* EXPÉRIENCES */
+  #experiences { background: var(--bg2); }
+  .exp-grid { display: flex; flex-direction: column; gap: 1.25rem; }
+  .exp-card { display: grid; grid-template-columns: 200px 1fr; gap: 2rem; padding: 1.5rem; background: var(--bg3); border: 0.5px solid var(--border); border-radius: 8px; }
+  .exp-date { font-family: var(--mono); font-size: 12px; color: var(--muted); padding-top: 0.15rem; }
+  .exp-title { font-weight: 600; font-size: 0.95rem; margin-bottom: 0.2rem; }
+  .exp-company { color: var(--accent); font-size: 13px; margin-bottom: 0.5rem; }
+  .exp-desc { font-size: 13px; color: var(--muted); line-height: 1.7; }
+
+  /* SPORT */
+  #sport { background: var(--bg); border-top: 0.5px solid var(--border); }
+  .sport-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+  .sport-text p { font-size: 0.95rem; color: var(--muted); line-height: 1.8; margin-bottom: 1rem; }
+  .sport-text p strong { color: var(--text); }
+  .sport-highlights { display: flex; flex-direction: column; gap: 0.75rem; }
+  .highlight { display: flex; align-items: flex-start; gap: 0.75rem; font-size: 14px; color: var(--text); }
+  .highlight::before { content: '▸'; color: var(--accent); font-size: 12px; margin-top: 3px; flex-shrink: 0; }
+
+  /* AMBITIONS */
+  #ambitions { background: var(--bg2); }
+  .ambitions-inner { max-width: 700px; margin: 0 auto; text-align: center; }
+  .ambitions-inner p { color: var(--muted); font-size: 0.95rem; line-height: 1.9; margin-bottom: 1.5rem; }
+  .target-companies { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; margin-top: 2.5rem; }
+  .company-pill { padding: 0.5rem 1.25rem; border: 0.5px solid var(--border-glow); border-radius: 50px; font-size: 13px; font-weight: 500; color: var(--text); transition: all 0.2s; }
+  .company-pill:hover { background: rgba(99,179,237,0.08); border-color: var(--accent); color: var(--accent); }
+
+  /* CONTACT */
+  #contact { background: var(--bg); text-align: center; }
+  .contact-inner { max-width: 520px; margin: 0 auto; }
+  .contact-inner > p { color: var(--muted); margin-bottom: 2rem; }
+  .contact-email { font-family: var(--mono); font-size: 1.1rem; color: var(--accent); display: block; margin-bottom: 2.5rem; text-decoration: none; }
+  .contact-email:hover { color: #90cdf4; }
+  .contact-links { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+
+  footer { text-align: center; padding: 2rem; border-top: 0.5px solid var(--border); font-family: var(--mono); font-size: 11px; color: var(--muted); letter-spacing: 0.1em; }
+
+  /* ===== MODAL PROJET ===== */
+  .modal-overlay {
+    display: none; position: fixed; inset: 0; z-index: 500;
+    background: rgba(8,12,20,0.92); backdrop-filter: blur(8px);
+    overflow-y: auto; padding: 2rem 1rem;
+  }
+  .modal-overlay.active { display: flex; align-items: flex-start; justify-content: center; }
+  .modal-box {
+    background: var(--bg2); border: 0.5px solid var(--border-glow);
+    border-radius: 12px; max-width: 820px; width: 100%;
+    padding: 3rem; position: relative; margin: auto;
+  }
+  .modal-close {
+    position: absolute; top: 1.5rem; right: 1.5rem;
+    background: none; border: 0.5px solid var(--border); color: var(--muted);
+    font-family: var(--mono); font-size: 12px; padding: 0.4rem 0.8rem;
+    border-radius: 4px; cursor: pointer; transition: all 0.2s;
+  }
+  .modal-close:hover { border-color: var(--accent); color: var(--accent); }
+  .modal-num { font-family: var(--mono); font-size: 11px; color: var(--accent); opacity: 0.5; margin-bottom: 0.5rem; }
+  .modal-title { font-size: 1.8rem; font-weight: 600; margin-bottom: 0.5rem; }
+  .modal-status { display: inline-block; margin-bottom: 2rem; }
+  .modal-section { margin-bottom: 2rem; }
+  .modal-section-label { font-family: var(--mono); font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--accent2); margin-bottom: 0.75rem; }
+  .modal-section p { font-size: 0.95rem; color: var(--muted); line-height: 1.8; }
+  .modal-section ul { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+  .modal-section ul li { font-size: 14px; color: var(--muted); display: flex; align-items: flex-start; gap: 0.6rem; }
+  .modal-section ul li::before { content: '▸'; color: var(--accent); font-size: 11px; margin-top: 3px; flex-shrink: 0; }
+  .modal-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .modal-tag-item {
+    font-family: var(--mono); font-size: 12px; padding: 0.35rem 0.9rem;
+    background: rgba(99,179,237,0.08); border: 0.5px solid rgba(99,179,237,0.25);
+    border-radius: 5px; color: var(--accent); cursor: pointer; transition: all 0.2s;
+  }
+  .modal-tag-item:hover { background: rgba(99,179,237,0.2); border-color: var(--accent); }
+  .modal-divider { border: none; border-top: 0.5px solid var(--border); margin: 2rem 0; }
+
+  /* ===== SKILL MODAL (tooltip grande) ===== */
+  .skill-modal-overlay {
+    display: none; position: fixed; inset: 0; z-index: 600;
+    background: rgba(8,12,20,0.85); backdrop-filter: blur(6px);
+    align-items: center; justify-content: center; padding: 2rem;
+  }
+  .skill-modal-overlay.active { display: flex; }
+  .skill-modal-box {
+    background: var(--bg3); border: 0.5px solid var(--border-glow);
+    border-radius: 10px; max-width: 560px; width: 100%; padding: 2rem;
+    position: relative;
+  }
+  .skill-modal-close { position: absolute; top: 1rem; right: 1rem; background: none; border: 0.5px solid var(--border); color: var(--muted); font-family: var(--mono); font-size: 12px; padding: 0.3rem 0.7rem; border-radius: 4px; cursor: pointer; transition: all 0.2s; }
+  .skill-modal-close:hover { border-color: var(--accent); color: var(--accent); }
+  .skill-modal-name { font-family: var(--mono); font-size: 1.1rem; color: var(--accent); margin-bottom: 0.5rem; font-weight: 500; }
+  .skill-modal-desc { font-size: 14px; color: var(--muted); line-height: 1.8; margin-bottom: 1.25rem; }
+  .skill-modal-projects-label { font-family: var(--mono); font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--accent2); margin-bottom: 0.6rem; }
+  .skill-modal-project-link { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 13px; color: var(--text); background: rgba(99,179,237,0.06); border: 0.5px solid var(--border); border-radius: 5px; padding: 0.35rem 0.8rem; cursor: pointer; margin: 0.25rem; transition: all 0.2s; }
+  .skill-modal-project-link:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* ===== SKILL CARD MODAL (modale pleine pour les cards compétences) ===== */
+  .skillcard-modal-overlay {
+    display: none; position: fixed; inset: 0; z-index: 700;
+    background: rgba(8,12,20,0.95); backdrop-filter: blur(10px);
+    overflow-y: auto; padding: 2rem 1rem;
+  }
+  .skillcard-modal-overlay.active { display: flex; align-items: flex-start; justify-content: center; }
+  .skillcard-modal-box {
+    background: var(--bg2); border: 0.5px solid var(--border-glow);
+    border-radius: 12px; max-width: 860px; width: 100%;
+    padding: 3rem; position: relative; margin: auto;
+  }
+  .skillcard-modal-close {
+    position: absolute; top: 1.5rem; right: 1.5rem;
+    background: none; border: 0.5px solid var(--border); color: var(--muted);
+    font-family: var(--mono); font-size: 12px; padding: 0.4rem 0.8rem;
+    border-radius: 4px; cursor: pointer; transition: all 0.2s;
+  }
+  .skillcard-modal-close:hover { border-color: var(--accent); color: var(--accent); }
+  .skillcard-modal-num { font-family: var(--mono); font-size: 11px; color: var(--accent); opacity: 0.5; margin-bottom: 0.4rem; }
+  .skillcard-modal-domain { display: inline-block; font-size: 10px; padding: 0.2rem 0.6rem; border-radius: 4px; font-family: var(--mono); background: rgba(79,209,197,0.1); color: var(--accent2); border: 0.5px solid rgba(79,209,197,0.3); margin-bottom: 1rem; }
+  .skillcard-modal-title { font-size: 1.8rem; font-weight: 600; margin-bottom: 0.5rem; }
+  .skillcard-modal-intro { font-size: 0.95rem; color: var(--muted); line-height: 1.8; margin-bottom: 2rem; }
+  .skillcard-divider { border: none; border-top: 0.5px solid var(--border); margin: 1.75rem 0; }
+  .skillcard-section { margin-bottom: 2rem; }
+  .skillcard-section-label { font-family: var(--mono); font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--accent2); margin-bottom: 1rem; }
+  .skillcard-items-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+  .skillcard-item {
+    padding: 1.25rem; background: var(--bg3); border: 0.5px solid var(--border);
+    border-radius: 8px; transition: border-color 0.2s; cursor: pointer;
+  }
+  .skillcard-item:hover { border-color: var(--border-glow); }
+  .skillcard-item-name { font-family: var(--mono); font-size: 13px; color: var(--accent); font-weight: 500; margin-bottom: 0.4rem; }
+  .skillcard-item-desc { font-size: 12px; color: var(--muted); line-height: 1.7; }
+  .skillcard-item-projects { margin-top: 0.6rem; display: flex; flex-wrap: wrap; gap: 0.3rem; }
+  .skillcard-item-proj-badge { font-family: var(--mono); font-size: 10px; padding: 0.15rem 0.5rem; background: rgba(99,179,237,0.08); border: 0.5px solid rgba(99,179,237,0.2); border-radius: 3px; color: var(--accent); cursor: pointer; }
+  .skillcard-item-proj-badge:hover { background: rgba(99,179,237,0.2); }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-logo">D.BONAMY // PORTFOLIO</span>
+  <div class="nav-links">
+    <a href="#about">Profil</a>
+    <a href="#competences">Compétences</a>
+    <a href="#projets">Projets</a>
+    <a href="#experiences">Expériences</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-tag">Étudiant BUT GEII — Recherche alternance</div>
+  <h1>Dorian<br><span>Bonamy</span></h1>
+  <p class="hero-sub">Étudiant en Génie Électrique et Informatique Industrielle à l'IUT GEII de Bordeaux. Passionné par l'aérospatial, les systèmes embarqués et l'électronique.</p>
+  <div class="hero-ctas">
+    <a href="#contact" class="btn btn-primary">Me contacter</a>
+    <a href="#projets" class="btn btn-outline">Voir mes projets</a>
+  </div>
+  <div class="hero-stats">
+    <div class="stat-item"><span class="stat-num">BUT</span><span class="stat-label">GEII — Bordeaux</span></div>
+    <div class="stat-item"><span class="stat-num">1A</span><span class="stat-label">En cours</span></div>
+    <div class="stat-item"><span class="stat-num">Aéronautique / Aérospatial</span><span class="stat-label">Secteur visé</span></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-tag">// 01 — profil</div>
+  <h2>À propos</h2>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>Étudiant en <strong>BUT Génie Électrique et Informatique Industrielle</strong> à l'IUT GEII de Bordeaux, je suis à la recherche d'une <strong>alternance dans le secteur aérospatial / aéronautique / défense</strong> pour la suite de mon parcours.</p>
+      <p>Mon profil allie rigueur technique — systèmes embarqués, électronique analogique, microcontrôleurs — et une vraie capacité à travailler en équipe, forgée aussi bien dans mes projets académiques que dans mon expérience en tant que sportif de haut niveau, ou bien encore en restauration.</p>
+      <p>Compétiteur en slalom ski alpin depuis plusieurs années, j'y ai développé <strong>détermination, rigueur, dépassement de soi et gestion de la pression</strong> — des qualités que j'applique dans chaque projet.</p>
+    </div>
+    <div class="about-facts">
+      <div class="fact-row"><span class="fact-icon"></span><div><div class="fact-label">Localisation</div><div class="fact-value">Bordeaux / Nouvelle-Aquitaine</div></div></div>
+      <div class="fact-row"><span class="fact-icon"></span><div><div class="fact-label">Formation</div><div class="fact-value">BUT GEII — IUT Bordeaux</div></div></div>
+      <div class="fact-row"><span class="fact-icon"></span><div><div class="fact-label">Objectif</div><div class="fact-value">Alternance aérospatial / Aéronautique / Défense</div></div></div>
+      <div class="fact-row"><span class="fact-icon"></span><div><div class="fact-label">Sport</div><div class="fact-value">Slalom ski alpin — niveau compétition national</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FORMATION -->
+<section id="formation">
+  <div class="section-tag">// 02 — formation</div>
+  <h2>Parcours académique</h2>
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-date">2025 — présent</div>
+      <div class="timeline-title">BUT Génie Électrique et Informatique Industrielle</div>
+      <div class="timeline-place">IUT GEII — Université de Bordeaux</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-date">2025</div>
+      <div class="timeline-title">Baccalauréat</div>
+      <div class="timeline-place">Lycée François Magendie — Bordeaux</div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPÉTENCES BUT GEII — CONCEVOIR & VÉRIFIER -->
+<section id="competences-but">
+  <div class="section-tag">// 02.5 — compétences BUT GEII</div>
+  <h2>Concevoir &amp; Vérifier</h2>
+  <p class="but-competences-intro">Le BUT GEII structure sa première année autour de deux compétences clés définies par le référentiel national : <strong>CONCEVOIR</strong> un système pluritechnique et <strong>VÉRIFIER</strong> son bon fonctionnement. Voici comment je les ai concrètement développées à travers mes projets et mes enseignements.</p>
+
+  <div class="but-comp-grid">
+
+    <!-- CONCEVOIR -->
+    <div class="but-comp-card">
+      <div class="but-comp-header">
+        <div class="but-comp-icon but-comp-icon-concevoir">⚙️</div>
+        <div>
+          <span class="but-comp-badge badge-concevoir">Compétence 1 — BUT GEII S1/S2</span>
+          <h3>Concevoir</h3>
+        </div>
+      </div>
+      <div class="but-comp-body">
+        <p>Concevoir, c'est passer d'un cahier des charges à une solution technique complète : choisir les composants, dimensionner les circuits, coder le firmware, et assembler l'ensemble de la chaîne fonctionnelle. C'est la compétence centrale que j'ai développée sur chacun de mes projets.</p>
+
+        <div class="but-comp-block">
+          <div class="but-comp-block-label">Comment je l'ai acquise</div>
+          <ul class="but-comp-list">
+            <li><strong style="color:var(--text)">Kart À Hélice (KAH)</strong> — Conception de bout en bout d'une liaison IR sans fil : choix du protocole NEC, dimensionnement de l'étage MOSFET de puissance pour les LEDs IR, calcul de l'ADC et re-quantification logicielle des consignes.</li>
+            <li><strong style="color:var(--text)">Thermomètre de bain</strong> — Conception 100 % matérielle sans microcontrôleur : interfaçage LM35, calcul du pont diviseur de référence en série E24, sélection du comparateur LM339 et dimensionnement des résistances de limitation LED.</li>
+            <li><strong style="color:var(--text)">Système ECS — DU Énergie</strong> — Conception mécanique (caisson isolant PU en impression 3D gyroïde), thermique (calcul des épaisseurs d'isolant) et électronique (pilotage MOSFET IRF3205 par PWM Arduino pour régulation thermique).</li>
+            <li><strong style="color:var(--text)">Cours & TP</strong> — Dimensionnement de filtres RLC, montages ampli-op (inverseur, intégrateur), routage PCB double face en TP de conception électronique.</li>
+          </ul>
+        </div>
+
+        <div class="but-comp-block">
+          <div class="but-comp-block-label">Outils liés à cette compétence</div>
+          <div class="but-comp-tools">
+            <span class="but-comp-tool-tag" onclick="openSkillModal('STM32CubeIDE')">STM32CubeIDE</span>
+            <span class="but-comp-tool-tag" onclick="openSkillModal('ISIS')">ISIS Proteus</span>
+            <span class="but-comp-tool-tag" onclick="openSkillModal('ARES')">ARES (PCB)</span>
+            <span class="but-comp-tool-tag" onclick="openSkillModal('FREECAD')">FreeCAD</span>
+            <span class="but-comp-tool-tag" onclick="openSkillModal('LTspice')">LTspice</span>
+            <span class="but-comp-tool-tag" onclick="openSkillModal('C')">C / C++</span>
+            <span class="but-comp-tool-tag" onclick="openSkillModal('Arduino')">Arduino IDE</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- VÉRIFIER -->
+    <div class="but-comp-card">
+      <div class="but-comp-header">
+        <div class="but-comp-icon but-comp-icon-verifier">🔬</div>
+        <div>
+          <span class="but-comp-badge badge-verifier">Compétence 2 — BUT GEII S1/S2</span>
+          <h3>Vérifier</h3>
+        </div>
+      </div>
+      <div class="but-comp-body">
+        <p>Vérifier, c'est valider qu'un système conçu se comporte conformément aux spécifications : mesurer les signaux, comparer aux valeurs théoriques, identifier les écarts et corriger. C'est une compétence que j'ai développée autant en simulation qu'en expérimentation réelle.</p>
+
+        <div class="but-comp-block">
+          <div class="but-comp-block-label">Comment je l'ai acquise</div>
+          <ul class="but-comp-list">
+            <li><strong style="color:var(--text)">Simulation LTspice</strong> — Tracé et validation des diagrammes de Bode sur filtres RLC, vérification du gain et de la phase des montages ampli-op avant réalisation physique.</li>
+            <li><strong style="color:var(--text)">Mesures oscilloscope & multimètre</strong> — Vérification des tensions de référence (pont diviseur thermomètre), des niveaux logiques IR, des timings NEC (header, bit 0, bit 1) et des signaux PWM générés.</li>
+            <li><strong style="color:var(--text)">Débogage embarqué</strong> — Utilisation de l'UART pour tracer les valeurs ADC, valider le décodage NEC et surveiller les consignes en temps réel sur STM32.</li>
+            <li><strong style="color:var(--text)">Système ECS</strong> — Relevés de température en continu (DS18B20 via 1-Wire) pour vérifier l'atteinte et le maintien des 55 °C, calcul de l'efficacité du caisson isolant vs modèle théorique.</li>
+            <li><strong style="color:var(--text)">Simulation ISIS Proteus</strong> — Validation fonctionnelle des circuits logiques (porte NOR) et du comportement des comparateurs avant câblage physique.</li>
+          </ul>
+        </div>
+
+        <div class="but-comp-block">
+          <div class="but-comp-block-label">Outils liés à cette compétence</div>
+          <div class="but-comp-tools">
+            <span class="but-comp-tool-tag but-comp-tool-tag-green" onclick="openSkillModal('LTspice')">LTspice</span>
+            <span class="but-comp-tool-tag but-comp-tool-tag-green" onclick="openSkillModal('ISIS')">ISIS Proteus</span>
+            <span class="but-comp-tool-tag but-comp-tool-tag-green" onclick="openSkillModal('UART')">UART (debug)</span>
+            <span class="but-comp-tool-tag but-comp-tool-tag-green" onclick="openSkillModal('Bode')">Diagramme de Bode</span>
+            <span class="but-comp-tool-tag but-comp-tool-tag-green" onclick="openSkillModal('DS18B20')">DS18B20</span>
+            <span class="but-comp-tool-tag but-comp-tool-tag-green" onclick="openSkillModal('STM32CubeIDE')">Débogueur STM32</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- COMPÉTENCES — style cards projet -->
+<section id="competences">
+  <div class="section-tag">// 04 — compétences techniques</div>
+  <h2>Compétences techniques</h2>
+  <div class="skills-cards-grid">
+
+    <div class="skill-proj-card" onclick="openSkillCardModal('microcontroleurs')">
+      <div class="skill-proj-header">
+        <span class="skill-proj-num">01</span>
+        <span class="skill-domain-badge">Embarqué</span>
+      </div>
+      <h3>Microcontrôleurs</h3>
+      <p>Programmation bas-niveau de MCU pour acquisition, communication et contrôle d'actionneurs dans des projets embarqués temps réel.</p>
+      <div class="skill-tags">
+        <span class="tag" onclick="event.stopPropagation(); openSkillModal('STM32')">STM32</span>
+        <span class="tag" onclick="event.stopPropagation(); openSkillModal('ATmega328P')">ATmega328P</span>
+        <span class="tag" onclick="event.stopPropagation(); openSkillModal('GPIO')">GPIO</span>
+        <span class="tag" onclick="event.stopPropagation(); openSkillModal('PWM')">PWM</span>
+        <span class="tag" onclick="event.stopPropagation(); openSkillModal('ADC')">ADC</span>
+        <span class="tag" onclick="event.stopPropagation(); openSkillModal('Timers')">Timers</span>
+      </div>
+      <div class="skill-card-arrow">Explorer la compétence →</div>
+    </div>
+
+    <div class="skill-proj-card" onclick="openSkillCardModal('protocoles')">
+      <div class="skill-proj-header">
+        <span class="skill-proj-num">02</span>
+        <span class="skill-domain-badge">Communication</span>
+      </div>
+      <h3>Protocoles série</h3>
+      <p>Implémentation et débogage de protocoles de communication entre composants embarqués et périphériques.</p>
+      <div class="skill-tags">
+        <span class="tag" onclick="event.stopPropagation(); openSkillModal('SPI')">SPI</span>
+        <span class="tag" onclick="event.stopPropagation(); openSkillModal('I²C')">I²C</span>
+        <span class="tag" onclick="event.stopPropagation(); openSkillModal('UART')">UART</span>
+        <span class="tag" onclick="event.stopPropagation(); openSkillModal('IR NEC')">IR NEC</span>
+      </div>
+      <div class="skill-card-arrow">Explorer la compétence →</div>
+    </div>
+
+    <div class="skill-proj-card" onclick="openSkillCardModal('analogique')">
+      <div class="skill-proj-header">
+        <span class="skill-proj-num">03</span>
+        <span class="skill-domain-badge">Électronique</span>
+      </div>
+      <h3>Analogique & signal</h3>
+      <p>Analyse et conception de circuits analogiques : filtres, amplificateurs, étude fréquentielle des systèmes linéaires.</p>
+      <div class="skill-tags">
+        <span class="tag" onclick="event.stopPropagation(); openSkillModal('Ampli-op')">Ampli-op</span>
+        <span class="tag" onclick="event.stopPropagation(); openSkillModal('uA741')">uA741</span>
+        <span class="tag" onclick="event.stopPropagation(); openSkillModal('Filtre RLC')">Filtre RLC</span>
+        <span class="tag" onclick="event.stopPropagation(); openSkillModal('Bode')">Diagramme de Bode</span>
+        <span class="tag" onclick="event.stopPropagation(); openSkillModal('MOSFET')">MOSFET 2N7002</span>
+		<span class="tag" onclick="event.stopPropagation(); openSkillModal('SLEW RATE')">SLEW RATE</span>
+      </div>
+      <div class="skill-card-arrow">Explorer la compétence →</div>
+    </div>
+
+    <div class="skill-proj-card" onclick="openSkillCardModal('developpement')">
+      <div class="skill-proj-header">
+        <span class="skill-proj-num">04</span>
+        <span class="skill-domain-badge">Programmation</span>
+      </div>
+      <h3>Développement logiciel</h3>
+      <p>Développement en langages bas et haut niveau pour systèmes embarqués et traitement de données.</p>
+      <div class="skill-tags">
+        <span class="tag" onclick="event.stopPropagation(); openSkillModal('C')">C</span>
+        <span class="tag" onclick="event.stopPropagation(); openSkillModal('C++')">C++</span>
+        <span class="tag" onclick="event.stopPropagation(); openSkillModal('Python')">Python</span>
+		<span class="tag" onclick="event.stopPropagation(); openSkillModal('HTML')">HTML</span>
+      </div>
+      <div class="skill-card-arrow">Explorer la compétence →</div>
+    </div>
+
+    <div class="skill-proj-card" onclick="openSkillCardModal('logiciels')">
+      <div class="skill-proj-header">
+        <span class="skill-proj-num">05</span>
+        <span class="skill-domain-badge">Outils</span>
+      </div>
+      <h3>Logiciels & environnements</h3>
+      <p>Maîtrise des outils de développement, simulation et conception électronique utilisés en milieu industriel et académique.</p>
+      <div class="skill-tags">
+        <span class="tag" onclick="event.stopPropagation(); openSkillModal('STM32CubeIDE')">STM32CubeIDE</span>
+        <span class="tag" onclick="event.stopPropagation(); openSkillModal('LTspice')">LTspice</span>
+		<span class="tag" onclick="event.stopPropagation(); openSkillModal('ARES')">ARES</span>
+		<span class="tag" onclick="event.stopPropagation(); openSkillModal('ISIS')">ISIS</span>
+		<span class="tag" onclick="event.stopPropagation(); openSkillModal('FREECAD')">FREECAD</span>
+      </div>
+      <div class="skill-card-arrow">Explorer la compétence →</div>
+    </div>
+
+    <div class="skill-proj-card" onclick="openSkillCardModal('regulation')">
+      <div class="skill-proj-header">
+        <span class="skill-proj-num">06</span>
+        <span class="skill-domain-badge">Systèmes</span>
+      </div>
+      <h3>Régulation & systèmes énergie</h3>
+      <p>Pilotage d'actionneurs de puissance par microcontrôleur, acquisition de capteurs numériques et régulation thermique en boucle fermée.</p>
+      <div class="skill-tags">
+        <span class="tag" onclick="event.stopPropagation(); openSkillModal('Arduino')">Arduino</span>
+        <span class="tag" onclick="event.stopPropagation(); openSkillModal('DS18B20')">DS18B20</span>
+        <span class="tag" onclick="event.stopPropagation(); openSkillModal('1-Wire')">1-Wire</span>
+        <span class="tag" onclick="event.stopPropagation(); openSkillModal('IRF3205')">IRF3205</span>
+        <span class="tag" onclick="event.stopPropagation(); openSkillModal('Régulation thermique')">Régulation thermique</span>
+        <span class="tag" onclick="event.stopPropagation(); openSkillModal('Impression 3D')">Impression 3D</span>
+        <span class="tag" onclick="event.stopPropagation(); openSkillModal('Isolation thermique')">Isolation thermique</span>
+		<span class="tag" onclick="event.stopPropagation(); openSkillModal('Découpe laser')">Découpe laser</span>
+      </div>
+      <div class="skill-card-arrow">Explorer la compétence →</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROJETS -->
+<section id="projets">
+  <div class="section-tag">// 05 — projets</div>
+  <h2>Projets techniques</h2>
+  <div class="projects-grid">
+
+    <div class="project-card" onclick="openProjectModal('kah')">
+      <div class="project-header">
+        <span class="project-num">01</span>
+        <span class="project-status status-ongoing">Réalisé</span>
+      </div>
+      <h3>Kart À Hélice </h3>
+      <p>Projet de groupe — télécommande infrarouge NEC sur STM32. Responsable des blocs Acquisition & Action (émetteur) et Traitement (récepteur).</p>
+      <div class="project-techs">
+        <span class="tag" onclick="event.stopPropagation(); openSkillModal('STM32')">STM32</span>
+        <span class="tag" onclick="event.stopPropagation(); openSkillModal('IR NEC')">IR NEC</span>
+        <span class="tag" onclick="event.stopPropagation(); openSkillModal('C')">C</span>
+        <span class="tag" onclick="event.stopPropagation(); openSkillModal('GPIO')">GPIO</span>
+        <span class="tag" onclick="event.stopPropagation(); openSkillModal('PWM')">PWM</span>
+      </div>
+      <div class="project-arrow">Voir le détail du projet →</div>
+    </div>
+
+    <div class="project-card" onclick="openProjectModal('thermometre')">
+      <div class="project-header">
+        <span class="project-num">02</span>
+        <span class="project-status status-done">Réalisé</span>
+      </div>
+      <h3>Thermomètre De Bain</h3>
+      <p>Conception d'un système de mesure de température 100% matériel : comparateurs analogiques LM339, logique combinatoire NOR, capteur LM35 — sans microcontrôleur.</p>
+      <div class="project-techs">
+        <span class="tag" onclick="event.stopPropagation(); openSkillModal('Électronique Analogique')">Analogique</span>
+        <span class="tag" onclick="event.stopPropagation(); openSkillModal('LM35')">LM35</span>
+        <span class="tag" onclick="event.stopPropagation(); openSkillModal('LM339')">LM339</span>
+        <span class="tag" onclick="event.stopPropagation(); openSkillModal('Logique Combinatoire')">Logique câblée</span>
+      </div>
+      <div class="project-arrow">Voir le détail du projet →</div>
+    </div>
+
+    <div class="project-card" onclick="openProjectModal('energie')">
+      <div class="project-header">
+        <span class="project-num">03</span>
+        <span class="project-status status-done">Réalisé</span>
+      </div>
+      <h3>Système de chauffage ECS — DU Énergie</h3>
+      <p>Chauffer 50 cl d'eau à 55 °C et maintenir cette température 10 min, sans énergie fossile ni réseau : Arduino, MOSFET IRF3205, capteur DS18B20, caisson isolé en polyuréthane imprimé en 3D.</p>
+      <div class="project-techs">
+        <span class="tag" onclick="event.stopPropagation(); openSkillModal('Arduino')">Arduino</span>
+        <span class="tag" onclick="event.stopPropagation(); openSkillModal('DS18B20')">DS18B20</span>
+        <span class="tag" onclick="event.stopPropagation(); openSkillModal('IRF3205')">IRF3205</span>
+        <span class="tag" onclick="event.stopPropagation(); openSkillModal('PWM')">PWM</span>
+        <span class="tag" onclick="event.stopPropagation(); openSkillModal('Impression 3D')">Impression 3D</span>
+      </div>
+      <div class="project-arrow">Voir le détail du projet →</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EXPÉRIENCES -->
+<section id="experiences">
+  <div class="section-tag">// 06 — expériences</div>
+  <h2>Expériences professionnelles</h2>
+  <div class="exp-grid">
+    <div class="exp-card">
+      <div class="exp-date">Juin 2025 — Aujourd'hui</div>
+      <div>
+        <div class="exp-title">Chef de rang</div>
+        <div class="exp-company">Restaurant "Le Thiers" — Arcachon</div>
+        <div class="exp-desc">Progression de simple serveur jusqu'au poste de chef de rang. Gestion du service, coordination d'équipe, relation client en environnement exigeant à fort volume.</div>
+      </div>
+    </div>
+    <div class="exp-card">
+      <div class="exp-date">Mai 2022</div>
+      <div>
+        <div class="exp-title">Stage d'immersion — Responsable E-commerce</div>
+        <div class="exp-company">Château Larose Trintaudon — Médoc</div>
+        <div class="exp-desc">Découverte du développement de la stratégie e-commerce, pilotage et mise en œuvre de la stratégie d'acquisition et de fidélisation, gestion CRM, analyse des données, mise à jour du site e-commerce.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SPORT -->
+<section id="sport">
+  <div class="section-tag">// 07 — sport & engagement</div>
+  <h2>Ski alpin de compétition</h2>
+  <div class="sport-grid">
+    <div class="sport-text">
+      <p>Pratiquant le <strong>slalom ski alpin en compétition</strong> à haut niveau depuis plusieurs années, je considère ce sport comme une école de vie autant que de performance.</p>
+      <p>Chaque entraînement et chaque course m'ont appris à gérer la pression, à analyser mes erreurs et à repousser mes limites — une mentalité que j'applique directement dans mon travail technique.</p>
+    </div>
+    <div class="sport-highlights">
+      <div class="highlight">Discipline : Slalom ski alpin</div>
+      <div class="highlight">Niveau : Compétition au niveau National</div>
+      <div class="highlight">Qualités développées : détermination, rigueur, persévérance, gestion du stress</div>
+      <div class="highlight">12ème meilleur français au classement général (sur +150 000 licenciés)</div>
+      <div class="highlight">3 participations aux Championnats de France — 11e place sur les 100 meilleurs Français en catégorie U21</div>
+    </div>
+  </div>
+  <h2>Ambassadeur Vitastrong</h2>
+  <div class="engagement-grid">
+    <div class="engagement-text">
+	  <p>Sportif de haut niveau en ski au niveau national, <strong>je m’investis chaque jour dans une préparation physique exigeante</strong> associant ski, musculation et natation. Cet engagement m’a permis de devenir ambassadeur de la marque de compléments alimentaires VITASTONG, un partenariat qui reflète mon attachement à la performance, à la discipline et à l’optimisation de la récupération sportive.</p>
+	</div> 
+  </div>	
+</section>
+
+<!-- AMBITIONS -->
+<section id="ambitions">
+  <div class="section-tag">// 08 — ambitions</div>
+  <h2>Objectifs & projet professionnel</h2>
+  <div class="ambitions-inner">
+    <p>Passionné par les systèmes embarqués et l'électronique industrielle, je souhaite m'orienter vers le secteur <strong>aérospatial, aéronautique et défense</strong> où la rigueur et la précision technique sont au cœur des métiers.</p>
+    <p>À terme, je vise une poursuite en école d'ingénieurs spécialisée (ISAE-SUPAERO, INSA Lyon) en alternance après mon BUT, avec l'ambition de contribuer à des projets à fort impact technologique.</p>
+    <div class="target-companies">
+      <span class="company-pill">ArianeGroup</span>
+      <span class="company-pill">Safran</span>
+      <span class="company-pill">Airbus</span>
+      <span class="company-pill">Dassault Aviation</span>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-tag">// 09 — contact</div>
+  <h2>Me contacter</h2>
+  <div class="contact-inner">
+    <p>Disponible pour une alternance à partir de Janvier 2026. N'hésitez pas à me contacter.</p>
+    <a href="mailto:bonamydorianpro@gmail.com" class="contact-email">bonamydorianpro@gmail.com</a>
+    <div class="contact-links">
+      <a href="https://www.linkedin.com/in/dorian-bonamy-56b805356?utm_source=share_via&utm_content=profile&utm_medium=member_ios" target="_blank" rel="noopener" class="btn btn-outline">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+        LinkedIn
+      </a>
+      <a href="https://www.instagram.com/dorian_bnm?igsh=cXMxNjNqOG90amFq" target="_blank" rel="noopener" class="btn btn-instagram">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+        Instagram
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>DORIAN BONAMY — BUT GEII BORDEAUX — 2025-2026</footer>
+
+<!-- ===== MODAL PROJETS ===== -->
+<div class="modal-overlay" id="modal-overlay" onclick="handleOverlayClick(event)">
+  <div class="modal-box" id="modal-box">
+    <button class="modal-close" onclick="closeProjectModal()">✕ Fermer</button>
+    <div id="modal-content"></div>
+  </div>
+</div>
+
+<!-- ===== MODAL COMPÉTENCE ===== -->
+<div class="skill-modal-overlay" id="skill-modal-overlay" onclick="handleSkillOverlayClick(event)">
+  <div class="skill-modal-box" id="skill-modal-box">
+    <button class="skill-modal-close" onclick="closeSkillModal()">✕</button>
+    <div id="skill-modal-content"></div>
+  </div>
+</div>
+
+<!-- ===== MODAL SKILL CARD (compétence globale) ===== -->
+<div class="skillcard-modal-overlay" id="skillcard-modal-overlay" onclick="handleSkillCardOverlayClick(event)">
+  <div class="skillcard-modal-box" id="skillcard-modal-box">
+    <button class="skillcard-modal-close" onclick="closeSkillCardModal()">✕ Fermer</button>
+    <div id="skillcard-modal-content"></div>
+  </div>
+</div>
+
+<script>
+// ─── DATA PROJETS ───────────────────────────────────────────
+const projects = {
+  kah: {
+    num: '01',
+    status: 'Réalisé',
+    statusClass: 'status-done',
+    title: 'Kart À Hélice (KAH)',
+    context: "Projet de groupe mené dans le cadre du BUT GEII. L'objectif est de concevoir un système de télécommande infrarouge permettant de piloter un kart à hélice à distance.",
+    role: "Au sein de l'équipe, je suis responsable de : ",
+    responsibilities: [
+      "Bloc Acquisition (émetteur) — Lecture de 2 potentiomètres de 10kΩ via l'ADC avec re-quantification logicielle (3 bits vitesse, 5 bits direction). Gestion d'IHM par interruption (Bouton Klaxon en pull-up interne) et monitoring de batterie LiPo 2S par pont diviseur.",
+      "Bloc Action (émetteur) — Implémentation du protocole NEC : modulation d'une porteuse hardware à 38 kHz. Conception de l'étage de puissance par transistor MOSFET Canal N pour piloter les LEDs IR sous un courant crête > 200mA (portée de 10m). Gestion des timings d'émission (108ms sur changement, 333ms sur trame identique).",
+      "Bloc Traitement (récepteur) — Décodage temporel des trames NEC issues d'un capteur TSOP. Filtrage par identifiant d'équipe (adresse 7 bits) et dispatching des consignes. Intégration d'une fonction de sécurité 'fail-safe' (arrêt du moteur à 0 en cas de perte de signal) et génération PWM 4 kHz pour buzzer."
+    ],
+    tech_desc: "Développement d'une liaison sans fil infrarouge robuste (protocole NEC) en C. Exploitation des timers hardware de microcontrôleurs (ATmega/STM32) pour la génération de signaux PWM, le codage/décodage temporel de précision par gestion fine des registres et de l'ADC, et implémentation de drivers de puissance à MOSFET.",
+    tags: ['STM32', 'IR NEC', 'C', 'GPIO', 'PWM', 'Timers', 'ADC', 'MOSFET']
+  },
+  thermometre: {
+    num: '02',
+    status: 'Réalisé',
+    statusClass: 'status-done',
+    title: 'Thermomètre de bain pour bébé',
+    context: "Projet académique visant à concevoir un système autonome de mesure de température et d'alerte visuelle pour l'eau du bain d'un nourrisson. L'objectif est de classifier thermiquement l'eau en trois niveaux distincts ('Eau Froide', 'Eau Tiède', 'Eau Chaude') de manière 100 % matérielle, sans microcontrôleur.",
+    role: "Au sein de l'équipe, je suis responsable de : ",
+    responsibilities: [
+      "Bloc Acquisition — Choix et interfaçage du capteur de température linéaire LM35DZ (plage +5°C à +50°C, sensibilité de 10mV/°C). Conception et calcul d'un pont diviseur de tension de précision (série E24) câblé sur un bus de référence 5V pour générer les seuils matériels critiques de 360 mV (Seuil Froid) et 390 mV (Seuil Chaud).",
+      "Bloc Action — Traitement et signalisation en logique pure. Mise en œuvre d'un étage de comparaison basé sur un double comparateur analogique LM339N connecté à une porte logique NOR (74HC02) faisant office de sélecteur automatique de zone. Calcul du dimensionnement des résistances de limitation pour calibrer l'intensité lumineuse des LED (Bleue, Verte, Rouge) à 50 mcd nominal."
+    ],
+    tech_desc: "Conception complète d'une carte électronique double face autonome (100x60mm) alimentée par une batterie LiPo 2S (7.4V, 350mAh) régulée à 5V. L'ensemble du traitement est assuré sans microcontrôleur via un circuit de conditionnement analogique, des comparateurs à fenêtres et de l'interfaçage logique combinatoire pour garantir une autonomie supérieure à 24 heures et un coût de prototype minimal.",
+    tags: ['Électronique Analogique', 'Logique Combinatoire', 'LM35', 'LM339', 'Porte NOR 74HC02', 'Régulation de puissance', 'Dimensionnement E24']
+  },
+  energie: {
+    num: '03',
+    status: 'Réalisé',
+    statusClass: 'status-done',
+    title: 'Système de chauffage ECS — DU Énergie',
+    context: "Projet interdisciplinaire mené dans le cadre du DU ÉNERGIE S1 (Semestre 1, décembre 2025). Objectif : concevoir un système capable de chauffer 50 cl d'eau froide jusqu'à 55 °C puis de maintenir cette température pendant au moins 10 minutes, sans recours aux énergies fossiles, nucléaires ou au réseau électrique. Propulsion humaine (pédalage, ~100 W estimés).",
+    role: "Au sein de l'équipe (Bonamy Dorian, Levinov Lev, Faure Louis), mes responsabilités couvrent :",
+    responsibilities: [
+      "Conception mécanique & thermique — Dimensionnement et réalisation du caisson isolant en polyuréthane (λ = 0,022–0,028 W/m·K) intégré dans une boîte imprimée en 3D avec motif de remplissage gyroïde. Calcul des épaisseurs d'isolant sur les 6 faces pour minimiser les pertes par conduction, joints au pistolet silicone pour supprimer les ponts thermiques aux arêtes.",
+      "Électronique de puissance — Sélection et intégration du MOSFET IRF3205 (55 V / 110 A, Rds(on) = 8 mΩ) comme interrupteur commandé pour piloter les résistances chauffantes (montage série/parallèle). Ajout d'un dissipateur thermique sur le boîtier TO-220 pour évacuer la puissance dissipée en commutation.",
+      "Pilotage Arduino & régulation thermique — Programmation en C de la carte Arduino : acquisition de la température via le capteur numérique DS18B20 (protocole 1-Wire, broche 2), génération d'un signal PWM sur la broche 3 pour piloter la Gate du MOSFET. Algorithme de régulation : transistor à 100 % tant que T < 53 °C, réduction progressive du rapport cyclique à l'approche de 55 °C pour éviter le dépassement.",
+      "Instrumentation & mesures — Mise en place du réseau de résistances chauffantes (2 paires en parallèle pour équilibrer les courants et affiner la mesure de rendement). Suivi en temps réel via le moniteur série Arduino (Serial.begin 9600) pour valider l'adéquation entre la courbe de montée en température mesurée et les calculs théoriques."
+    ],
+    tech_desc: "Architecture hybride mécanique–électronique–informatique embarquée : énergie mécanique (pédalier) → résistances chauffantes → régulation PWM (Arduino + MOSFET IRF3205) → maintien de consigne à 55 °C via DS18B20 1-Wire. Isolation passive par polyuréthane (caisson imprimé en 3D gyroïde + pistolet silicone). Bilan énergétique complet : prise en compte des pertes par conduction, convection et rayonnement pour estimer le COP du système.",
+    tags: ['Arduino', 'DS18B20', 'IRF3205', 'PWM', '1-Wire', 'C', 'Impression 3D', 'Isolation thermique', 'Résistances chauffantes', 'Régulation thermique']
+  }
+};
+
+// ─── DATA COMPÉTENCES (tags individuels) ─────────────────────────────────────
+const skills = {
+  'STM32': {
+    desc: "Microcontrôleur ARM Cortex-M4 32 bits de STMicroelectronics utilisé dans le projet KAH pour générer et décoder le protocole IR NEC via les timers hardware en mode capture/comparaison. Configuration des GPIO en entrée/sortie, gestion des interruptions EXTI, des modes de capture, et exploitation du bus APB2 pour piloter les périphériques temps réel.",
+    projects: ['kah']
+  },
+  'ATmega328P': {
+    desc: "MCU 8-bit AVR cadencé à 16 MHz, cœur de la gamme Arduino. Utilisé dans le projet Véhicule télécommandé pour l'acquisition analogique via son ADC 10 bits, la communication série (SPI/I²C) et le pilotage des actionneurs. Architecture Harvard avec 32 Ko de Flash et accès direct aux registres I/O pour un contrôle bas-niveau précis.",
+    projects: ['thermometre']
+  },
+  'GPIO': {
+    desc: "Configuration et utilisation des broches d'entrée/sortie numériques sur STM32 : gestion des boutons en pull-up interne, des LEDs de contrôle, et des signaux logiques vers les actionneurs. Maîtrise des registres MODER, OTYPER, OSPEEDR et PUPDR pour une configuration précise de chaque broche.",
+    projects: ['kah']
+  },
+  'PWM': {
+    desc: "Génération de signaux PWM sur STM32 via les timers en mode Output Compare pour la modulation de puissance. Dans le projet KAH, utilisé pour générer la porteuse IR à 38 kHz et la commande de vitesse des actionneurs. Maîtrise du réglage du rapport cyclique (CCRx) et de la période (ARR) pour un contrôle précis.",
+    projects: ['kah']
+  },
+  'ADC': {
+    desc: "Convertisseur Analogique-Numérique 10 bits de l'ATmega328P. Lecture des potentiomètres de direction et de vitesse (0-5V → 0-1023), et surveillance de la tension batterie LiPo 2S via un pont diviseur résistif. Maîtrise du registre ADMUX pour la sélection de canal et du prescaler ADC pour optimiser le temps de conversion.",
+    projects: ['kah']
+  },
+  'Timers': {
+    desc: "Utilisation des timers hardware du STM32 (TIM2, TIM3) pour générer et mesurer avec précision les durées des trames IR NEC : en-tête (9ms + 4.5ms), bit '0' (562µs), bit '1' (562µs + 1687µs). Modes Input Capture et Output Compare. Calcul des valeurs PSC et ARR depuis la fréquence du bus APB pour garantir la fidélité temporelle du protocole.",
+    projects: ['kah']
+  },
+  'SPI': {
+    desc: "Protocole de communication série synchrone full-duplex 4 fils (MOSI, MISO, SCK, CS) implémenté sur ATmega328P. Cadencé jusqu'à Fclk/2 (8 MHz), il permet l'échange de données rapide entre modules. Maîtrise des registres SPCR (contrôle) et SPSR (statut), gestion du CS logiciel et des modes d'horloge (CPOL/CPHA).",
+    projects: ['thermometre']
+  },
+  'I²C': {
+    desc: "Protocole série 2 fils (SDA/SCL) multi-maître utilisé pour communiquer avec des périphériques sur bus partagé. Adressage 7 bits, vitesse standard (100 kHz) ou fast (400 kHz). Maîtrise de la séquence START/STOP, des ACK/NACK, et de la gestion des collisions pour un bus partagé fiable.",
+    projects: ['thermometre']
+  },
+  'UART': {
+    desc: "Communication série asynchrone full-duplex utilisée pour le débogage et l'échange de données entre microcontrôleurs et PC. Configuration du baud rate (ex. 115200), des bits de données (8N1), et gestion des interruptions RXNE/TXE. Outil essentiel pour le monitoring en temps réel via un terminal série.",
+    projects: []
+  },
+  'IR NEC': {
+    desc: "Protocole infrarouge NEC : chaque trame de 32 bits est composée de l'adresse (8 bits), du complément d'adresse, de la commande (8 bits) et de son complément, précédés d'un en-tête de 9ms + 4.5ms. Les bits sont encodés par la durée des espaces (562µs = '0', 1687µs = '1'). Implémenté en émission (STM32 → LED IR via MOSFET) et en réception (TSOP → STM32 décodage temporel).",
+    projects: ['kah']
+  },
+  'Ampli-op': {
+    desc: "Étude et utilisation des amplificateurs opérationnels dans des montages fondamentaux : inverseur (gain = -Rf/Re), non-inverseur (gain = 1 + Rf/Re), suiveur (gain = 1), intégrateur et différentiateur. Calcul du gain en boucle fermée, de la bande passante (-3dB), et analyse des effets de saturation liés à la tension d'alimentation.",
+    projects: []
+  },
+  'uA741': {
+    desc: "Amplificateur opérationnel classique NPN bipolaire étudié en TP : slew rate de 0.5 V/µs, gain-bandwidth product de 1 MHz, CMRR typique de 90 dB. Comportement en boucle ouverte (gain ≈ 200 000) vs boucle fermée. Limites en fréquence et impact sur les signaux hautes fréquences vs un op-amp moderne.",
+    projects: []
+  },
+  'Filtre RLC': {
+    desc: "Analyse de circuits RLC série et parallèle : calcul de la fréquence de résonance fr = 1/(2π√LC), facteur de qualité Q = (1/R)√(L/C), et tracé des diagrammes de Bode. Étude des filtres passe-bas, passe-haut et passe-bande du 2ème ordre. Simulation sur LTspice pour valider les calculs théoriques avant réalisation.",
+    projects: []
+  },
+  'Bode': {
+    desc: "Tracé et analyse des diagrammes de Bode (module en dB et phase en °) pour caractériser le comportement fréquentiel des systèmes linéaires. Identification des pentes asymptotiques (-20 dB/décade pour un pôle réel), de la fréquence de coupure (-3 dB), et lecture de la marge de phase pour évaluer la stabilité d'un système bouclé.",
+    projects: []
+  },
+  'MOSFET': {
+    desc: "Utilisation du transistor MOSFET à canal N 2N7002 (Vgs(th) ≈ 2.5V, Id max 300mA) comme interrupteur commandé pour piloter les LEDs IR en série dans le bloc Action du projet KAH. Dimensionnement de la résistance de grille pour limiter les oscillations au switching, et calcul du courant crête (>200mA) en régime impulsionnel pour garantir une portée de 10m.",
+    projects: ['kah']
+  },
+  'C': {
+    desc: "Langage principal pour la programmation embarquée bas-niveau sur STM32 et ATmega328P. Gestion directe des registres (sans couche HAL), des timers, des interruptions (NVIC, ISR) et des protocoles de communication (SPI, I²C, UART). Maîtrise des pointeurs, de la gestion mémoire en environnement contraint, et des techniques de programmation temps réel (polling vs interruption).",
+    projects: ['kah', 'thermometre']
+  },
+  'C++': {
+    desc: "Utilisé pour des projets orientés objet nécessitant une abstraction plus poussée des composants matériels. Classes de drivers, encapsulation de périphériques, surcharge d'opérateurs. Adapté aux architectures ARM Cortex-M avec activation sélective des fonctionnalités C++ pour limiter l'empreinte mémoire.",
+    projects: []
+  },
+  'Python': {
+    desc: "Utilisé pour le traitement de données, l'automatisation de tâches et les scripts d'analyse et de visualisation (matplotlib, numpy). Développement de scripts d'aide au débogage (parsing de logs série, tracé de courbes de caractérisation de capteurs) et prototypage rapide d'algorithmes avant portage en C embarqué.",
+    projects: []
+  },
+  'STM32CubeIDE': {
+    desc: "IDE officiel STMicroelectronics basé sur Eclipse + GCC ARM : configuration graphique des périphériques via STM32CubeMX (clock tree, pinout, middleware), génération du code d'initialisation HAL, débogage JTAG/SWD via ST-Link avec points d'arrêt et inspection des registres. Gestion du linker script et des sections mémoire (Flash, RAM, heap, stack).",
+    projects: ['kah']
+  },
+  'LTspice': {
+    desc: "Simulateur de circuits électroniques SPICE de Linear Technology (Analog Devices). Utilisé pour valider les montages d'amplificateurs opérationnels (gain, saturation, réponse en fréquence) et les filtres RLC avant réalisation. Maîtrise des analyses DC, AC (diagramme de Bode) et transitoire (.tran). Librairies de composants et modèles SPICE tiers.",
+    projects: []
+  },
+  'Électronique Analogique': {
+    desc: "Conception de circuits de traitement analogique du signal sans microcontrôleur : pont diviseur de tension de précision (série E24), étage de comparaison à fenêtre, conditionnement de signal capteur.",
+    projects: ['thermometre']
+  },
+  'Logique Combinatoire': {
+    desc: "Implémentation de fonctions logiques en logique câblée : portes NOR 74HC02 pour la sélection de zone thermique, table de vérité et équations booléennes pour garantir l'exclusivité des états LED.",
+    projects: ['thermometre']
+  },
+  'LM35': {
+    desc: "Capteur de température linéaire LM35DZ de Texas Instruments : sortie 10mV/°C, plage -55°C à +150°C, précision ±0.5°C à 25°C. Alimenté en 5V, branché directement en entrée d'un comparateur analogique sans circuiterie additionnelle.",
+    projects: ['thermometre']
+  },
+  'LM339': {
+    desc: "Quadruple comparateur de tension LM339 en boîtier DIL14. Sortie open-collector permettant une connexion directe à logique TTL/CMOS. Utilisé en comparateur à fenêtre pour délimiter les zones thermiques Froide/Tiède/Chaude avec les seuils générés par le pont diviseur de précision.",
+    projects: ['thermometre']
+  },
+  'Porte NOR 74HC02': {
+    desc: "Circuit logique CMOS 74HC02 intégrant 4 portes NOR 2 entrées. Utilisé pour combiner les sorties des comparateurs LM339 et sélectionner automatiquement la LED (Bleue/Verte/Rouge) correspondant à la zone thermique détectée. Logique positive, compatible 5V, fan-out 10.",
+    projects: ['thermometre']
+  },
+  'Régulation de puissance': {
+    desc: "Régulation de la tension d'alimentation depuis 7.4V (LiPo 2S) vers 5V stable à l'aide d'un régulateur linéaire 7805 ou LDO. Dimensionnement des condensateurs de découplage (100nF + 10µF) pour filtrer les parasites et garantir la stabilité de l'alimentation analogique.",
+    projects: ['thermometre']
+  },
+  'Dimensionnement E24': {
+    desc: "Calcul et sélection des résistances dans la série normalisée E24 (24 valeurs par décade, tolérance 5%) pour générer des seuils de tension de comparaison précis (360mV et 390mV) à partir d'une référence 5V. Méthode itérative de minimisation de l'erreur relative entre la valeur cible et la valeur E24 disponible.",
+    projects: ['thermometre']
+  },
+  'Arduino': {
+    desc: "Carte microcontrôleur open-source basée sur un ATmega328P (16 MHz, 5V) avec environnement de développement simplifié (IDE Arduino, C/C++). Utilisée dans le projet Énergie pour l'acquisition du capteur DS18B20 (broche 2, 1-Wire) et la génération du signal PWM (broche 3) pilotant le MOSFET IRF3205. Suivi temps réel via le moniteur série (Serial.begin 9600 baud).",
+    projects: ['energie']
+  },
+  'DS18B20': {
+    desc: "Capteur de température numérique Dallas Semiconductor à protocole 1-Wire. Plage de mesure : -55 °C à +125 °C, résolution configurable jusqu'à 12 bits (0,0625 °C/LSB). Chaque capteur possède un identifiant ROM 64 bits unique permettant d'adresser plusieurs capteurs sur le même fil. Alimenté en mode parasite (2 fils) ou standard (3 fils, VDD = 3–5,5 V). Utilisé pour mesurer la température de l'eau et piloter la régulation PWM du chauffage.",
+    projects: ['energie']
+  },
+  'IRF3205': {
+    desc: "MOSFET à canal N de puissance en boîtier TO-220 (Infineon) : Vds max = 55 V, Id max = 110 A, Rds(on) = 8 mΩ. Utilisé comme interrupteur commandé en tension (gate pilotée par PWM Arduino, Vgs(th) ≈ 2–4 V) pour contrôler le courant dans les résistances chauffantes. Montage avec dissipateur thermique pour évacuer la puissance Pdiss = Rds(on) × Id². Avantage clé : Rds(on) ultra-faible minimisant les pertes par conduction.",
+    projects: ['energie']
+  },
+  '1-Wire': {
+    desc: "Protocole de communication série à un seul fil (+ masse) développé par Dallas Semiconductor. Chaque esclave possède un identifiant ROM 64 bits unique (8 bits famille, 48 bits série, 8 bits CRC). Séquence : Reset Pulse (480 µs) → Presence Pulse → commandes ROM (Search, Match, Skip) → commandes fonction (Convert T°, Read Scratchpad). Utilisé pour lire le DS18B20 depuis l'Arduino avec la bibliothèque OneWire.",
+    projects: ['energie']
+  },
+  'Impression 3D': {
+    desc: "Fabrication additive par dépôt de filament fondu (FDM). Dans le projet Énergie, la boîte structurelle du caisson thermique a été imprimée avec un motif de remplissage gyroïde — structure tri-périodique à courbure minimale offrant le meilleur ratio rigidité/matière/isolation thermique. Paramètres clés : taux de remplissage, épaisseur des parois (4 mm) et orientation d'impression pour minimiser les ponts thermiques.",
+    projects: ['energie']
+  },
+  'Isolation thermique': {
+    desc: "Conception d'une enveloppe isolante en polyuréthane (λ = 0,022–0,028 W/m·K, le plus performant parmi les isolants courants) pour minimiser les pertes thermiques du caisson. Calcul des flux de chaleur par conduction (loi de Fourier : Φ = λ × S × ΔT / e), dimensionnement des épaisseurs sur chaque face. Étanchéité assurée par pistolet silicone dans les coins arrondis pour éliminer les ponts thermiques.",
+    projects: ['energie']
+  },
+  'Résistances chauffantes': {
+    desc: "Dimensionnement et câblage de résistances de puissance comme éléments chauffants par effet Joule (P = U²/R = R × I²). Dans le projet Énergie, 4 résistances montées en 2 paires parallèles collées sous le caisson pour homogénéiser la distribution de chaleur. Calcul de la puissance dissipée totale et du temps de montée en température en fonction de la masse d'eau (ΔE = m × Cp × ΔT = 0,5 × 4186 × 35 ≈ 73 kJ).",
+    projects: ['energie']
+  },
+  'Régulation thermique': {
+    desc: "Algorithme de régulation bang-bang amélioré implémenté sur Arduino pour maintenir la température à 55 °C : rapport cyclique PWM à 100 % pour T < 53 °C (chauffage pleine puissance), réduction progressive du duty cycle entre 53 °C et 55 °C pour éviter le dépassement (overshooting), coupure totale au-delà. Lecture de la consigne toutes les ~750 ms (temps de conversion DS18B20 en 12 bits).",
+    projects: ['energie']
+  },
+   'HTML': {
+    desc: "Conception et structuration de pages web à l’aide du langage HTML5 en respectant les standards du web. Création d’interfaces organisées avec une hiérarchie claire des contenus (titres, paragraphes, listes, tableaux, formulaires et médias), intégration de liens internes et externes, et mise en place d’une structure sémantique favorisant l’accessibilité, le référencement naturel (SEO) et la maintenabilité des projets web.",
+    projects: []
+  },
+  'SLEW RATE': {
+    desc: "Analyse et caractérisation du Slew Rate des amplificateurs opérationnels, correspondant à la vitesse maximale de variation de la tension de sortie (SR = dV/dt, exprimé en V/µs). Étude de son influence sur la fidélité des signaux à haute fréquence et forte amplitude, mise en évidence des phénomènes de distorsion lorsque la pente du signal dépasse les capacités de l’amplificateur. Vérification expérimentale par mesures à l’oscilloscope et comparaison avec les spécifications constructeur.",
+    projects: []
+  },
+   'ARES': {
+    desc: "Conception de circuits imprimés (PCB) avec ARES en réalisant le routage des pistes, le placement optimisé des composants et la vérification des contraintes électriques et mécaniques. Utilisation des règles de conception (Design Rule Check) pour garantir la fiabilité du circuit, préparation des fichiers de fabrication (Gerber) et prise en compte des problématiques de dissipation thermique, d’encombrement et de compatibilité électromagnétique.",
+    projects: ['kah']
+  },
+   'ISIS': {
+    desc: "Simulation et validation de schémas électroniques sous ISIS avant réalisation physique. Analyse du comportement des circuits analogiques et numériques, vérification des tensions, courants et signaux à l’aide d’instruments virtuels (oscilloscope, générateur, voltmètre). Identification et correction des erreurs de conception afin de réduire les phases de prototypage et d'améliorer la fiabilité des systèmes électroniques.",
+    projects: ['kah']
+  },
+   'FREECAD': {
+    desc: "Modélisation 3D paramétrique de pièces et d’assemblages mécaniques avec FreeCAD. Conception de composants adaptés aux contraintes dimensionnelles du projet, réalisation de plans techniques cotés et optimisation des géométries pour la fabrication. Prise en compte des tolérances, des interfaces mécaniques et de l’intégration des éléments électroniques au sein des structures conçues.",
+    projects: ['energie']
+  },
+   'Découpe laser': {
+    desc: "Conception et fabrication de pièces par découpe laser à partir de modèles vectoriels. Préparation des fichiers de production, optimisation de l’imbrication des pièces afin de limiter les pertes de matière et prise en compte des contraintes de fabrication (largeur de coupe, précision dimensionnelle, choix des matériaux). Réalisation rapide de prototypes fonctionnels et d’éléments mécaniques destinés à l’intégration dans des systèmes complexes.",
+    projects: ['energie']
+  }
+};
+
+// ─── DATA SKILL CARDS (compétences globales avec contexte éducatif) ──────────
+const skillCards = {
+  microcontroleurs: {
+    num: '01',
+    domain: 'Embarqué',
+    title: 'Microcontrôleurs',
+    intro: "Cœur des systèmes embarqués, le microcontrôleur est un circuit intégré combinant processeur, mémoire et périphériques I/O sur une seule puce. Maîtriser un MCU, c'est comprendre son architecture interne pour en exploiter tout le potentiel : gestion des registres, des interruptions, des timers et des bus de communication — le tout avec des contraintes strictes de temps, de mémoire et de consommation.",
+    what: "Un microcontrôleur (MCU) est un système informatique complet sur puce : CPU (8/32 bits), Flash (programme), RAM (données), et périphériques intégrés (GPIO, ADC, Timers, UART, SPI, I²C). Contrairement à un microprocesseur, il est conçu pour le contrôle temps réel de systèmes physiques avec des ressources limitées.",
+    how: "La programmation MCU s'effectue en C bas-niveau : accès direct aux registres via des pointeurs ou des structures de bits, configuration de l'horloge système (PLL, prescalers), gestion des interruptions (NVIC sur ARM), et synchronisation entre le code principal et les ISR (Interrupt Service Routines). La maîtrise du datasheet et du reference manual est indispensable.",
+    skills: ['STM32', 'ATmega328P', 'GPIO', 'PWM', 'ADC', 'Timers']
+  },
+  protocoles: {
+    num: '02',
+    domain: 'Communication',
+    title: 'Protocoles de communication série',
+    intro: "Les protocoles de communication série sont les artères des systèmes embarqués : ils permettent aux microcontrôleurs d'échanger des données avec des capteurs, des actionneurs et d'autres systèmes. Chaque protocole a été conçu pour répondre à des contraintes spécifiques — vitesse, nombre de fils, distance, robustesse au bruit — et les maîtriser implique de comprendre leur fonctionnement électrique et logique jusqu'au niveau du bit.",
+    what: "La communication série transmet des données bit par bit sur un nombre réduit de fils (contrairement au parallèle). Elle peut être synchrone (horloge partagée : SPI, I²C) ou asynchrone (timing codé dans le signal : UART, IR NEC). Chaque protocole définit les niveaux électriques, le format des trames, et les mécanismes d'arbitrage et de détection d'erreur.",
+    how: "L'implémentation nécessite la configuration des périphériques hardware du MCU (SPI Master/Slave, I²C avec gestion des ACK, UART avec calcul du baud rate) et la maîtrise des timers pour les protocoles custom (IR NEC). L'oscilloscope logique (sigrok/PulseView) est l'outil indispensable pour déboguer les trames au niveau bit.",
+    skills: ['SPI', 'I²C', 'UART', 'IR NEC']
+  },
+  analogique: {
+    num: '03',
+    domain: 'Électronique',
+    title: 'Électronique analogique & traitement du signal',
+    intro: "Avant le numérique, le signal est analogique : continu, bruité, dépendant des tolérances des composants. L'électronique analogique consiste à conditionner, amplifier, filtrer et comparer ces signaux pour les rendre exploitables — que ce soit par un microcontrôleur ou directement par des circuits câblés. C'est la fondation sur laquelle repose tout système d'acquisition et de contrôle.",
+    what: "L'électronique analogique traite des signaux continus en tension ou courant. Les amplificateurs opérationnels (amp-op) constituent la brique de base : ils permettent d'amplifier, filtrer, intégrer et comparer des signaux. Les circuits RLC modélisent le comportement fréquentiel des systèmes (résonance, coupure). Les transistors MOSFET servent d'interrupteurs commandés pour la gestion de puissance.",
+    how: "La conception commence par l'analyse théorique (loi d'Ohm, lois de Kirchhoff, fonction de transfert), suivie d'une simulation LTspice pour valider avant de passer au câblage ou au PCB. Le diagramme de Bode permet de visualiser la réponse en fréquence et d'identifier les fréquences de coupure et les marges de phase.",
+    skills: ['Ampli-op', 'uA741', 'Filtre RLC', 'Bode', 'MOSFET']
+  },
+  developpement: {
+    num: '04',
+    domain: 'Programmation',
+    title: 'Développement logiciel embarqué',
+    intro: "Le logiciel embarqué est un défi à part : pas de système d'exploitation (ou un RTOS minimaliste), des ressources mémoire comptées en kilooctets, et des exigences temps réel strictes. Maîtriser le développement embarqué, c'est savoir écrire du code efficace, prévisible et robuste — proche du hardware — tout en gérant la complexité croissante des systèmes modernes.",
+    what: "Le développement embarqué repose sur le C et le C++ pour leur accès direct au hardware, leur efficacité mémoire et leur prédictibilité. Python est utilisé côté PC pour le prototypage, l'analyse de données et les outils de test. La programmation embarquée implique la gestion de la pile, du tas, des variables volatiles, et des sections mémoire (Flash vs RAM).",
+    how: "Un projet embarqué typique part du datasheet pour identifier les registres à configurer, puis implémente le code en C avec des accès registres directs ou via HAL. Les interruptions permettent une réactivité sans polling bloquant. Python intervient pour automatiser les tests, tracer les signaux de débogage et valider les algorithmes avant portage.",
+    skills: ['C', 'C++', 'Python']
+  },
+  logiciels: {
+    num: '05',
+    domain: 'Outils',
+    title: 'Logiciels & environnements de développement',
+    intro: "La qualité du développement embarqué dépend autant de la maîtrise des outils que du code lui-même. Un IDE adapté accélère le cycle développement–test–débogage, tandis qu'un simulateur SPICE fiable permet de valider les circuits avant de souder le premier composant. Ces outils sont au cœur du flux de travail industriel.",
+    what: "STM32CubeIDE est l'environnement officiel pour les microcontrôleurs STM32, intégrant l'édition de code, la compilation GCC ARM, le débogage JTAG/SWD et la configuration graphique des périphériques. LTspice est le simulateur SPICE de référence pour l'électronique analogique : analyse DC, AC (Bode) et transitoire avec une large bibliothèque de composants.",
+    how: "STM32CubeIDE : création du projet CubeMX → configuration du pinout et de l'horloge → génération du code HAL → implémentation → compilation → flash via ST-Link → débogage en live avec points d'arrêt. LTspice : schéma → choix des modèles SPICE → simulation → analyse des courbes → ajustement des valeurs.",
+    skills: ['STM32CubeIDE', 'LTspice']
+  },
+  regulation: {
+    num: '06',
+    domain: 'Systèmes',
+    title: 'Régulation & systèmes énergie',
+    intro: "Un système énergétique réel ne se limite pas à l'électronique : il intègre la thermique, la mécanique et l'informatique embarquée pour atteindre une consigne et la maintenir malgré les perturbations. Le projet DU Énergie illustre cette interdisciplinarité : de la conception du caisson isolant à la régulation PWM en passant par le bilan énergétique complet.",
+    what: "La régulation en boucle fermée consiste à mesurer une grandeur physique (ici la température via DS18B20), à la comparer à une consigne (55 °C), et à corriger l'actionneur (résistance chauffante via MOSFET) en conséquence. Le bilan thermique quantifie les pertes par conduction (loi de Fourier), convection et rayonnement pour dimensionner correctement la puissance de chauffage et l'isolation.",
+    how: "Arduino lit le DS18B20 via 1-Wire toutes les 750 ms, compare la température à la consigne, et ajuste le rapport cyclique du PWM sur la gate du MOSFET IRF3205. L'isolation en polyuréthane (λ faible) réduit les pertes thermiques, tandis que le motif gyroïde imprimé en 3D optimise la structure mécanique. Le suivi série (9600 baud) permet de tracer la courbe de montée en température et de valider le modèle théorique.",
+    skills: ['Arduino', 'DS18B20', '1-Wire', 'IRF3205', 'Régulation thermique', 'Impression 3D', 'Isolation thermique', 'Résistances chauffantes']
+  }
+};
+
+const projectNames = { kah: 'KAH — Kart À Hélice', thermometre: 'Thermomètre de bain', energie: 'Système ECS — DU Énergie' };
+
+// ─── MODAL PROJETS ──────────────────────────────────────────
+function openProjectModal(id) {
+  const p = projects[id];
+  if (!p) return;
+  const content = document.getElementById('modal-content');
+  content.innerHTML = `
+    <div class="modal-num">${p.num}</div>
+    <div class="modal-title">${p.title}</div>
+    <span class="project-status ${p.statusClass} modal-status">${p.status}</span>
+    <hr class="modal-divider">
+    <div class="modal-section">
+      <div class="modal-section-label">Contexte</div>
+      <p>${p.context}</p>
+    </div>
+    <div class="modal-section">
+      <div class="modal-section-label">Mon rôle</div>
+      <p style="margin-bottom:0.75rem">${p.role}</p>
+      <ul>${p.responsibilities.map(r => `<li>${r}</li>`).join('')}</ul>
+    </div>
+    <div class="modal-section">
+      <div class="modal-section-label">Approche technique</div>
+      <p>${p.tech_desc}</p>
+    </div>
+    <div class="modal-section">
+      <div class="modal-section-label">Technologies utilisées — cliquez sur une tech pour en savoir plus</div>
+      <div class="modal-tags">
+        ${p.tags.map(t => `<span class="modal-tag-item" onclick="closeProjectModal(); setTimeout(()=>openSkillModal('${t}'),200)">${t}</span>`).join('')}
+      </div>
+    </div>
+  `;
+  document.getElementById('modal-overlay').classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeProjectModal() {
+  document.getElementById('modal-overlay').classList.remove('active');
+  document.body.style.overflow = '';
+}
+
+function handleOverlayClick(e) {
+  if (e.target === document.getElementById('modal-overlay')) closeProjectModal();
+}
+
+// ─── MODAL COMPÉTENCES (tag individuel) ──────────────────────────────────────
+function openSkillModal(name) {
+  const s = skills[name];
+  if (!s) return;
+  const projectLinks = s.projects.length
+    ? `<div class="skill-modal-projects-label">Utilisé dans</div>
+       <div>${s.projects.map(pid => `<span class="skill-modal-project-link" onclick="closeSkillModal(); setTimeout(()=>openProjectModal('${pid}'),200)">▸ ${projectNames[pid]}</span>`).join('')}</div>`
+    : `<div class="skill-modal-projects-label">Utilisé dans</div><span style="font-size:13px;color:var(--muted)">Cours / TP académiques</span>`;
+  document.getElementById('skill-modal-content').innerHTML = `
+    <div class="skill-modal-name">${name}</div>
+    <div class="skill-modal-desc">${s.desc}</div>
+    ${projectLinks}
+  `;
+  document.getElementById('skill-modal-overlay').classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeSkillModal() {
+  document.getElementById('skill-modal-overlay').classList.remove('active');
+  document.body.style.overflow = '';
+}
+
+function handleSkillOverlayClick(e) {
+  if (e.target === document.getElementById('skill-modal-overlay')) closeSkillModal();
+}
+
+// ─── MODAL SKILL CARD (compétence globale) ───────────────────────────────────
+function openSkillCardModal(id) {
+  const sc = skillCards[id];
+  if (!sc) return;
+
+  const itemsHtml = sc.skills.map(name => {
+    const s = skills[name];
+    if (!s) return '';
+    const projBadges = s.projects.length
+      ? s.projects.map(pid => `<span class="skillcard-item-proj-badge" onclick="closeSkillCardModal(); setTimeout(()=>openProjectModal('${pid}'),250)">▸ ${projectNames[pid]}</span>`).join('')
+      : `<span style="font-size:10px;color:var(--muted);font-family:var(--mono)">Cours / TP</span>`;
+    return `
+      <div class="skillcard-item" onclick="closeSkillCardModal(); setTimeout(()=>openSkillModal('${name}'),250)">
+        <div class="skillcard-item-name">${name}</div>
+        <div class="skillcard-item-desc">${s.desc.substring(0, 120)}…</div>
+        <div class="skillcard-item-projects">${projBadges}</div>
+      </div>`;
+  }).join('');
+
+  document.getElementById('skillcard-modal-content').innerHTML = `
+    <div class="skillcard-modal-num">${sc.num}</div>
+    <div class="skillcard-modal-domain">${sc.domain}</div>
+    <div class="skillcard-modal-title">${sc.title}</div>
+    <p class="skillcard-modal-intro">${sc.intro}</p>
+    <hr class="skillcard-divider">
+    <div class="skillcard-section">
+      <div class="skillcard-section-label">C'est quoi ?</div>
+      <p style="font-size:0.9rem;color:var(--muted);line-height:1.8;">${sc.what}</p>
+    </div>
+    <div class="skillcard-section">
+      <div class="skillcard-section-label">Comment je l'applique ?</div>
+      <p style="font-size:0.9rem;color:var(--muted);line-height:1.8;">${sc.how}</p>
+    </div>
+    <hr class="skillcard-divider">
+    <div class="skillcard-section">
+      <div class="skillcard-section-label">Technologies maîtrisées — cliquez pour le détail</div>
+      <div class="skillcard-items-grid">${itemsHtml}</div>
+    </div>
+  `;
+  document.getElementById('skillcard-modal-overlay').classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeSkillCardModal() {
+  document.getElementById('skillcard-modal-overlay').classList.remove('active');
+  document.body.style.overflow = '';
+}
+
+function handleSkillCardOverlayClick(e) {
+  if (e.target === document.getElementById('skillcard-modal-overlay')) closeSkillCardModal();
+}
+
+// ESC pour fermer
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { closeProjectModal(); closeSkillModal(); closeSkillCardModal(); }
+});
+</script>
+</body>
+</html>
+
